@@ -9,120 +9,173 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
- --purple:#8051d5;
- --pink:#e94f9b;
- --dark:#34264d;
- --light:#fbf7ff;
-}
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
  font-family:'Poppins','Noto Sans Tamil',sans-serif;
- background:linear-gradient(135deg,#fff0f6,#f0eaff,#e9f8ff);
- color:var(--dark);min-height:100vh;
+ background:linear-gradient(135deg,#fff0f6,#eeeaff,#e8f8ff);
+ color:#392b50;min-height:100vh;
 }
-button,input,select{font-family:inherit}
+
 header{
- text-align:center;padding:40px 15px 35px;color:white;
+ text-align:center;padding:40px 15px;
+ color:white;
  background:linear-gradient(120deg,#8051d5,#e94f9b,#ff9b76);
  border-radius:0 0 35px 35px;
 }
-header .emoji{font-size:43px}
-header h1{font-size:clamp(30px,5vw,45px);font-weight:800}
+
+header h1{font-size:40px;font-weight:800}
 header p{font-size:13px;margin-top:7px}
+
 .container{max-width:1200px;margin:25px auto;padding:15px}
+
 .welcome{text-align:center;margin:30px 0}
-.welcome h2{font-size:25px;color:#814bbd}
-.welcome p{font-size:13px;color:#81768d;margin-top:8px}
+.welcome h2{color:#8051d5;font-size:25px}
+.welcome p{color:#81768d;font-size:13px;margin-top:8px}
+
 .panel{
  background:white;padding:25px;border-radius:23px;
  box-shadow:0 8px 30px #6b4b9820;margin-bottom:22px;
 }
-.panel h3{color:#794bb5;margin-bottom:16px}
+
+h3{color:#8051b5;margin-bottom:16px}
+
 .formgrid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
  gap:17px;
 }
-label{display:block;font-weight:600;font-size:13px;margin-bottom:8px}
+
+label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+
 input,select{
- width:100%;padding:13px;border:1px solid #e5d9f1;
- border-radius:12px;background:#fcfaff;font-size:14px;
- outline:none;color:#49375f;
+ width:100%;padding:13px;
+ border:1px solid #e5d9f1;border-radius:12px;
+ background:#fcfaff;font-size:14px;
+ font-family:inherit;outline:none;
 }
+
 input:focus,select:focus{border-color:#a45be2}
+
 button{
  border:0;padding:11px 16px;border-radius:12px;
- font-weight:600;cursor:pointer;transition:.2s;
+ font-family:inherit;font-weight:600;cursor:pointer;
+ transition:.2s;
 }
-button:hover{transform:translateY(-2px);filter:brightness(1.04)}
-button:disabled{opacity:.55;cursor:wait;transform:none}
+
+button:hover{transform:translateY(-2px)}
+
+button:disabled{opacity:.6;cursor:wait;transform:none}
+
 .primary{
  background:linear-gradient(110deg,#8051d5,#e94f9b);
- color:white;width:100%;margin-top:20px;padding:16px;font-size:15px;
+ color:white;width:100%;margin-top:22px;padding:16px;
+ font-size:15px;
 }
+
 .secondary{background:#eee6ff;color:#7444b2}
 .favbtn{background:#fff0f5;color:#d94d88}
 .danger{background:#fff0f0;color:#d44b65}
+
+.tabs{display:flex;gap:8px;margin:17px 0;flex-wrap:wrap}
+
+.tab{background:#f0e9fa;color:#8151b6}
+.tab.active{background:#8051d5;color:white}
+
 .alphabet{
- display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;
- max-height:190px;overflow-y:auto;padding:5px;
+ display:flex;flex-wrap:wrap;gap:7px;
+ margin-top:12px;max-height:200px;overflow-y:auto;
+ padding:5px;
 }
+
 .alphabet button{
  background:#f1eaff;color:#7849ae;
- padding:7px 10px;font-size:12px;min-width:34px;
+ padding:8px 10px;min-width:35px;font-size:12px;
 }
-.alphabet button.active{background:#8b5cf6;color:white}
-.alphabet-info{font-size:11px;color:#999;margin-top:8px}
+
+.alphabet button.active{background:#8051d5;color:white}
+
+.alphabet-info{font-size:11px;color:#999;margin-top:9px}
+
 .results-head{
  display:flex;justify-content:space-between;
  align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;
 }
+
 .results{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
  gap:16px;
 }
+
 .namecard{
  background:linear-gradient(145deg,#fff,#faf4ff);
  border:1px solid #eee3fa;border-radius:18px;
- padding:19px;position:relative;transition:.2s;
+ padding:19px;transition:.2s;
 }
-.namecard:hover{transform:translateY(-4px);box-shadow:0 8px 20px #9670bc25}
+
+.namecard:hover{
+ transform:translateY(-4px);
+ box-shadow:0 8px 20px #9670bc25;
+}
+
 .namecard h2{color:#8b48c4;font-size:25px;overflow-wrap:anywhere}
+
 .namecard .tamil{
  font-family:'Noto Sans Tamil',sans-serif;
- color:#e34d91;font-size:20px;margin:6px 0;
+ color:#e34d91;font-size:21px;margin:6px 0;
 }
-.meaning{font-size:12px;color:#655e71;line-height:1.7;min-height:42px;margin-top:8px}
+
+.meaning{font-size:12px;color:#655e71;line-height:1.7;margin-top:8px}
+
 .tag{
  display:inline-block;background:#f0e6ff;color:#8051b7;
- padding:5px 9px;border-radius:20px;font-size:10px;margin:10px 3px 5px 0;
+ padding:5px 9px;border-radius:20px;
+ font-size:10px;margin:10px 3px 5px 0;
 }
+
 .source{background:#e5f6ff;color:#267a9e}
-.cardactions{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+
+.cardactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
 .cardactions button{flex:1;font-size:11px;padding:9px}
-.empty{text-align:center;padding:35px;color:#888;grid-column:1/-1}
+
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+
 .stat{
  flex:1;min-width:110px;text-align:center;
  padding:14px;background:#f8f0ff;border-radius:14px;
 }
+
 .stat strong{display:block;color:#914ac5;font-size:23px}
 .stat span{font-size:11px;color:#756d80}
+
+.empty{text-align:center;padding:35px;color:#888;grid-column:1/-1}
+
 .notice{
  background:#fff8e9;border-left:4px solid #edb34e;
- padding:12px;border-radius:8px;font-size:11px;
+ padding:13px;border-radius:8px;font-size:11px;
  color:#80652f;margin-top:15px;line-height:1.7;
 }
-.loading{text-align:center;padding:25px;color:#8b52c5}
-footer{text-align:center;padding:35px 15px;color:#8c719e;font-size:12px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.tab{background:#f0e9fa;color:#8151b6}
-.tab.active{background:#8051d5;color:white}
+
+.selected{
+ border:2px solid #e6c8ff;
+ background:linear-gradient(135deg,#fff,#fff2fa);
+}
+
+.selected h2{color:#8b48c4;font-size:32px}
+.selected .tamil{
+ color:#e94f9b;font-size:25px;
+ font-family:'Noto Sans Tamil',sans-serif;
+}
+
 .small{font-size:11px;color:#8d8297}
+
+footer{text-align:center;padding:35px;color:#8c719e;font-size:12px}
+
 @media(max-width:600px){
  .panel{padding:17px}
- .welcome h2{font-size:21px}
  .results{grid-template-columns:1fr}
+ header h1{font-size:32px}
 }
 </style>
 </head>
@@ -130,7 +183,7 @@ footer{text-align:center;padding:35px 15px;color:#8c719e;font-size:12px}
 <body>
 
 <header>
- <div class="emoji">🌸 👶 🌸</div>
+ <div style="font-size:43px">🌸 👶 🌸</div>
  <h1>BabyBloom</h1>
  <p>SMART BABY NAME RECOMMENDATION SYSTEM</p>
  <p>அழகான பெயர் • அர்த்தமுள்ள வாழ்க்கை</p>
@@ -140,17 +193,19 @@ footer{text-align:center;padding:35px 15px;color:#8c719e;font-size:12px}
 
 <div class="welcome">
  <h2>✨ Discover Your Baby's Perfect Name ✨</h2>
- <p>Explore traditional, spiritual, stylish and modern names with beautiful meanings.</p>
+ <p>Explore beautiful names with meaningful descriptions.</p>
 </div>
 
-<!-- FILTER SECTION -->
+<!-- SEARCH SETTINGS -->
+
 <div class="panel">
+
 <h3>💗 Customize Your Baby Name Search</h3>
 
 <div class="formgrid">
 
 <div>
-<label>1. Name Category</label>
+<label>1. Select Category</label>
 <select id="category">
 <option value="All">All Categories</option>
 <option value="Pure Tamil">Pure Tamil Names</option>
@@ -162,7 +217,7 @@ footer{text-align:center;padding:35px 15px;color:#8c719e;font-size:12px}
 </div>
 
 <div>
-<label>2. Baby Gender</label>
+<label>2. Select Gender</label>
 <select id="gender">
 <option value="All">All Genders</option>
 <option value="Boy">Baby Boy</option>
@@ -172,7 +227,7 @@ footer{text-align:center;padding:35px 15px;color:#8c719e;font-size:12px}
 </div>
 
 <div>
-<label>3. Name Language</label>
+<label>3. Select Language</label>
 <select id="language">
 <option value="English">English</option>
 <option value="Tamil">Tamil</option>
@@ -181,24 +236,29 @@ footer{text-align:center;padding:35px 15px;color:#8c719e;font-size:12px}
 
 <div>
 <label>4. Starting Letter</label>
-<input id="letter" placeholder="Example: A or அ">
-</div>
-
-<div>
-<label>5. Search Name or Meaning</label>
-<input id="search" placeholder="Search names, meanings...">
+<input id="letter" placeholder="Select a letter below" readonly>
 </div>
 
 </div>
 
 <div style="margin-top:22px">
-<label>🔤 Select Any Starting Letter</label>
+
+<label>🔤 Select Your Starting Letter</label>
+
 <div class="tabs">
-<button class="tab active" id="englishTab" onclick="changeAlphabet('English')">English A–Z</button>
-<button class="tab" id="tamilTab" onclick="changeAlphabet('Tamil')">தமிழ் எழுத்துக்கள்</button>
+<button class="tab active" id="englishTab" onclick="changeAlphabet('English')">
+English A–Z
+</button>
+
+<button class="tab" id="tamilTab" onclick="changeAlphabet('Tamil')">
+தமிழ் எழுத்துக்கள்
+</button>
 </div>
+
 <div class="alphabet" id="alphabet"></div>
+
 <div class="alphabet-info" id="alphabetInfo"></div>
+
 </div>
 
 <button class="primary" id="generateButton" onclick="generateNames()">
@@ -206,45 +266,98 @@ footer{text-align:center;padding:35px 15px;color:#8c719e;font-size:12px}
 </button>
 
 <div class="notice">
-🌐 Wikipedia search is enabled. Online results are article suggestions, not automatically verified baby names. Their meanings and gender are not assumed.
-</div>
+🌐 Wikipedia is used for supplementary discovery. Its results are labelled separately and are not automatically verified baby names or meanings.
 </div>
 
-<!-- RESULTS -->
+</div>
+
+<!-- NAME RESULTS -->
+
 <div class="panel">
 
 <div class="stats">
-<div class="stat"><strong id="total">0</strong><span>Built-in Names</span></div>
-<div class="stat"><strong id="shown">0</strong><span>Matching Suggestions</span></div>
-<div class="stat"><strong id="online">0</strong><span>Wikipedia Results</span></div>
-<div class="stat"><strong id="saved">0</strong><span>Favourite Names</span></div>
+
+<div class="stat">
+<strong id="total">0</strong>
+<span>Built-in Names</span>
+</div>
+
+<div class="stat">
+<strong id="shown">0</strong>
+<span>Matching Names</span>
+</div>
+
+<div class="stat">
+<strong id="online">0</strong>
+<span>Wikipedia Suggestions</span>
+</div>
+
+<div class="stat">
+<strong id="saved">0</strong>
+<span>Favourite Names</span>
+</div>
+
 </div>
 
 <div class="results-head">
+
 <div>
-<h3>🌷 Beautiful Baby Name Suggestions</h3>
-<p id="message" class="small">Select your preferences and generate names.</p>
+<h3>🌷 Matching Baby Names</h3>
+<p id="message" class="small">
+Select a category, gender and starting letter.
+</p>
 </div>
+
 <div style="display:flex;gap:7px;flex-wrap:wrap">
 <button class="secondary" onclick="randomNames()">🎲 Surprise Me</button>
-<button class="secondary" onclick="downloadFavourites()">📥 Export Favourites</button>
+<button class="secondary" onclick="downloadFavourites()">📥 Export</button>
 </div>
+
 </div>
 
 <div class="results" id="results">
-<div class="empty">🌸 Your baby's beautiful name is waiting here! 🌸</div>
+<div class="empty">🌸 Select a starting letter to discover names! 🌸</div>
 </div>
+
+</div>
+
+<!-- SELECTED NAME DETAILS -->
+
+<div class="panel selected" id="selectedPanel" style="display:none">
+
+<h3>💖 Your Selected Baby Name</h3>
+
+<h2 id="selectedEnglish"></h2>
+
+<div class="tamil" id="selectedTamil"></div>
+
+<p style="margin-top:20px;font-weight:700">Meaning / Description</p>
+
+<p id="selectedMeaning" style="margin-top:8px;line-height:1.8"></p>
+
+<p id="selectedDetails" class="small" style="margin-top:15px"></p>
+
+<div style="margin-top:17px">
+<button class="favbtn" id="selectedFav" onclick="favouriteSelected()">
+❤️ Add to Favourites
+</button>
+</div>
+
 </div>
 
 <!-- FAVOURITES -->
+
 <div class="panel">
+
 <div class="results-head">
 <h3>❤️ My Favourite Names</h3>
-<button class="danger" onclick="clearFavourites()">Clear Favourites</button>
+<button class="danger" onclick="clearFavourites()">Clear All</button>
 </div>
+
 <div class="results" id="favourites">
 <div class="empty">Your favourite names will appear here.</div>
 </div>
+
 </div>
 
 </div>
@@ -257,17 +370,17 @@ footer{text-align:center;padding:35px 15px;color:#8c719e;font-size:12px}
 
 <script>
 
-// ===================================================
-// 1. BUILT-IN BABY NAME DATABASE
-// Format: Tamil, English, Meaning, Category, Gender
-// ===================================================
+// ==================================================
+// 1. BUILT-IN NAME DATABASE
+// Format: [Tamil, English, Meaning, Category, Gender]
+// ==================================================
 
 const names = [
 
 /* PURE TAMIL */
 
-["அரசன்","Arasan","King; ruler","Pure Tamil","Boy"],
 ["அன்பு","Anbu","Love and affection","Pure Tamil","Unisex"],
+["அரசன்","Arasan","King; ruler","Pure Tamil","Boy"],
 ["அமுதன்","Amudhan","Sweet as nectar","Pure Tamil","Boy"],
 ["அருள்மொழி","Arulmozhi","Words of grace","Pure Tamil","Unisex"],
 ["ஆதவன்","Aadhavan","Sun","Pure Tamil","Boy"],
@@ -295,14 +408,18 @@ const names = [
 ["அழகன்","Azhagan","Beautiful one","Pure Tamil","Boy"],
 ["இளமதி","Ilamathi","Young moon","Pure Tamil","Girl"],
 ["முத்தமிழ்","Muthamizh","Three forms of Tamil","Pure Tamil","Unisex"],
-["புகழ்","Pugazh","Fame; glory","Pure Tamil","Unisex"],
+["புகழ்","Pugazh","Fame and glory","Pure Tamil","Unisex"],
 ["வளவன்","Valavan","Prosperous one","Pure Tamil","Boy"],
-["மணிமேகலை","Manimegalai","Tamil literary name","Pure Tamil","Girl"],
 ["பூங்குழலி","Poonguzhali","Flower-adorned hair","Pure Tamil","Girl"],
 ["கனல்","Kanal","Flame","Pure Tamil","Unisex"],
 ["வெற்றி","Vetri","Victory","Pure Tamil","Unisex"],
 ["இளங்கோ","Ilango","Young prince","Pure Tamil","Boy"],
 ["செழியன்","Sezhiyan","Prosperous one","Pure Tamil","Boy"],
+["காவிரி","Kaveri","Name of a river","Pure Tamil","Girl"],
+["மயில்","Mayil","Peacock","Pure Tamil","Unisex"],
+["அரும்பு","Arumbu","Flower bud","Pure Tamil","Girl"],
+["பொன்மணி","Ponmani","Golden gem","Pure Tamil","Girl"],
+["மணிமேகலை","Manimegalai","Tamil literary name","Pure Tamil","Girl"],
 
 /* CHRISTIAN */
 
@@ -319,7 +436,7 @@ const names = [
 ["மேரி","Mary","Traditional biblical name","Christian","Girl"],
 ["மிரியம்","Miriam","Biblical name","Christian","Girl"],
 ["ரெபெக்கா","Rebecca","Biblical name","Christian","Girl"],
-["ரூத்","Ruth","Friend; companion","Christian","Girl"],
+["ரூத்","Ruth","Friend and companion","Christian","Girl"],
 ["சாரா","Sarah","Princess","Christian","Girl"],
 ["சாமுவேல்","Samuel","Heard by God","Christian","Boy"],
 ["தாமஸ்","Thomas","Twin","Christian","Boy"],
@@ -329,91 +446,99 @@ const names = [
 ["ஹன்னா","Hannah","Grace","Christian","Girl"],
 ["அன்னா","Anna","Grace","Christian","Girl"],
 ["ஈவா","Eva","Life","Christian","Girl"],
-["நோவா","Noah","Rest; comfort","Christian","Boy"],
+["நோவா","Noah","Rest and comfort","Christian","Boy"],
 ["பெஞ்சமின்","Benjamin","Son of the right hand","Christian","Boy"],
 ["கிரேஸ்","Grace","Grace and favour","Christian","Girl"],
 ["ஜாய்","Joy","Happiness","Christian","Girl"],
 ["விக்டோரியா","Victoria","Victory","Christian","Girl"],
 ["லூக்கா","Luke","Traditional biblical name","Christian","Boy"],
 ["மத்தேயு","Matthew","Gift of God","Christian","Boy"],
-["மார்க்","Mark","Traditional biblical name","Christian","Boy"],
 ["எலிசபெத்","Elizabeth","God is my oath","Christian","Girl"],
 ["அபிகாயில்","Abigail","My father's joy","Christian","Girl"],
 ["சாலோம்","Shalom","Peace","Christian","Unisex"],
-["ஏதன்","Ethan","Strong; enduring","Christian","Boy"],
-["காலேப்","Caleb","Traditional biblical name","Christian","Boy"],
+["காலேப்","Caleb","Biblical name","Christian","Boy"],
 ["எமானுவேல்","Emmanuel","God is with us","Christian","Boy"],
 
 /* HINDU */
 
 ["ஆதித்யா","Aditya","Sun","Hindu","Boy"],
-["அர்ஜுன்","Arjun","Bright; shining","Hindu","Boy"],
+["அர்ஜுன்","Arjun","Bright and shining","Hindu","Boy"],
 ["ஆராதனா","Aaradhana","Worship","Hindu","Girl"],
 ["ஆர்யா","Arya","Noble","Hindu","Unisex"],
 ["அக்ஷரா","Akshara","Imperishable; letter","Hindu","Girl"],
 ["அனன்யா","Ananya","Unique","Hindu","Girl"],
-["அபிநவ்","Abhinav","New; fresh","Hindu","Boy"],
-["பாரதி","Bharathi","Goddess of learning; eloquence","Hindu","Girl"],
+["அபிநவ்","Abhinav","New and fresh","Hindu","Boy"],
+["பாரதி","Bharathi","Goddess of learning","Hindu","Girl"],
 ["தருண்","Tarun","Young","Hindu","Boy"],
-["தியா","Diya","Lamp; light","Hindu","Girl"],
+["தியா","Diya","Lamp and light","Hindu","Girl"],
 ["தேஜஸ்","Tejas","Radiance","Hindu","Boy"],
 ["ஈஷா","Eesha","Divine name","Hindu","Girl"],
-["ஹரிணி","Harini","Deer-like; gentle","Hindu","Girl"],
+["ஹரிணி","Harini","Gentle","Hindu","Girl"],
 ["கிருஷ்ணா","Krishna","Divine name","Hindu","Unisex"],
 ["கார்த்திக்","Karthik","Traditional Hindu name","Hindu","Boy"],
 ["லட்சுமி","Lakshmi","Goddess of prosperity","Hindu","Girl"],
 ["மாதவன்","Madhavan","A name associated with Krishna","Hindu","Boy"],
 ["மீனா","Meena","Fish","Hindu","Girl"],
-["நந்தினி","Nandhini","Joyful; delightful","Hindu","Girl"],
+["நந்தினி","Nandhini","Joyful and delightful","Hindu","Girl"],
 ["பிரணவ்","Pranav","Sacred syllable Om","Hindu","Boy"],
 ["ருத்ரா","Rudra","A name of Shiva","Hindu","Unisex"],
 ["சாய்","Sai","Spiritual name","Hindu","Unisex"],
-["ஸ்ரீயா","Shriya","Prosperity; beauty","Hindu","Girl"],
+["ஸ்ரீயா","Shriya","Prosperity and beauty","Hindu","Girl"],
 ["விஷ்ணு","Vishnu","Preserver deity","Hindu","Boy"],
 ["யாமினி","Yamini","Night","Hindu","Girl"],
 ["கணேஷ்","Ganesh","Name of Ganesha","Hindu","Boy"],
 ["சிவா","Siva","A name of Shiva","Hindu","Boy"],
 ["முருகன்","Murugan","Tamil deity name","Hindu","Boy"],
-["பவித்ரா","Pavithra","Pure; sacred","Hindu","Girl"],
+["பவித்ரா","Pavithra","Pure and sacred","Hindu","Girl"],
 ["சரஸ்வதி","Saraswathi","Goddess of learning","Hindu","Girl"],
-["ராம்","Ram","Traditional divine name","Hindu","Boy"],
 ["சீதா","Sita","Traditional epic name","Hindu","Girl"],
 
-/* STYLISH */
+/* STYLISH - GIRLS */
 
-["ஆரிக்","Aaric","Modern name; meaning varies","Stylish","Boy"],
-["ஆரியா","Aariya","Noble; modern variant","Stylish","Girl"],
-["அவ்யான்","Avyaan","Modern name; meaning varies","Stylish","Boy"],
+["லாவண்யா","Lavanya","Beauty and grace","Stylish","Girl"],
+["லியா","Liya","Modern name with varied origins","Stylish","Girl"],
+["லயா","Laya","Rhythm and musical harmony","Stylish","Girl"],
+["லாசியா","Lasya","Graceful dance","Stylish","Girl"],
+["லினா","Lina","Modern name with varied origins","Stylish","Girl"],
+["லியானா","Liana","Modern name with varied origins","Stylish","Girl"],
+["லீனா","Leena","Modern name with varied origins","Stylish","Girl"],
+["லட்சிதா","Lakshita","Distinguished and recognised","Stylish","Girl"],
+["ஆரியா","Aariya","Noble","Stylish","Girl"],
 ["அவ்னி","Avni","Earth","Stylish","Girl"],
-["கியான்","Kiaan","Modern name; meanings vary","Stylish","Boy"],
-["கியாரா","Kiara","Bright; clear","Stylish","Girl"],
-["மிரான்","Miran","Modern name; meaning varies","Stylish","Boy"],
-["நிவான்","Nivaan","Modern name; meaning varies","Stylish","Boy"],
-["ரியான்","Riyan","Modern name; meanings vary","Stylish","Boy"],
-["ரிவா","Riva","Modern name; meanings vary","Stylish","Girl"],
-["சிவான்","Shivaan","Modern name associated with Shiva","Stylish","Boy"],
+["கியாரா","Kiara","Bright and clear","Stylish","Girl"],
+["ரிவா","Riva","Modern name with varied origins","Stylish","Girl"],
 ["சான்வி","Saanvi","A name associated with Lakshmi","Stylish","Girl"],
-["வியான்","Vihaan","Dawn; beginning","Stylish","Boy"],
 ["ஆர்னா","Aarna","Modern name associated with Lakshmi","Stylish","Girl"],
-["தன்வி","Tanvi","Delicate; graceful","Stylish","Girl"],
-["ஆருஷ்","Aarush","First ray of sun","Stylish","Boy"],
+["தன்வி","Tanvi","Delicate and graceful","Stylish","Girl"],
 ["அன்வி","Anvi","Modern Indian name","Stylish","Girl"],
 ["இரா","Ira","Modern name with varied origins","Stylish","Girl"],
 ["காவ்யா","Kavya","Poetry","Stylish","Girl"],
-["மிஷா","Misha","Modern name with varied origins","Stylish","Unisex"],
+["மிஷா","Misha","Modern name with varied origins","Stylish","Girl"],
 ["நியா","Niya","Modern name with varied origins","Stylish","Girl"],
 
-/* ENGLISH */
+/* STYLISH - BOYS */
+
+["ஆரிக்","Aaric","Modern name; meaning varies","Stylish","Boy"],
+["அவ்யான்","Avyaan","Modern name; meaning varies","Stylish","Boy"],
+["கியான்","Kiaan","Modern name with varied meanings","Stylish","Boy"],
+["மிரான்","Miran","Modern name with varied meanings","Stylish","Boy"],
+["நிவான்","Nivaan","Modern name with varied meanings","Stylish","Boy"],
+["ரியான்","Riyan","Modern name with varied meanings","Stylish","Boy"],
+["சிவான்","Shivaan","Modern name associated with Shiva","Stylish","Boy"],
+["வியான்","Vihaan","Dawn and beginning","Stylish","Boy"],
+["ஆருஷ்","Aarush","First ray of the sun","Stylish","Boy"],
+
+/* ENGLISH NAMES */
 
 ["Alexander","Alexander","Defender of people","English","Boy"],
 ["Arthur","Arthur","Traditional name; origin debated","English","Boy"],
 ["Benjamin","Benjamin","Son of the right hand","English","Boy"],
 ["Charlie","Charlie","Free person","English","Unisex"],
 ["Daniel","Daniel","God is my judge","English","Boy"],
-["Ethan","Ethan","Strong; enduring","English","Boy"],
+["Ethan","Ethan","Strong and enduring","English","Boy"],
 ["Elijah","Elijah","My God is the Lord","English","Boy"],
 ["Grace","Grace","Grace and favour","English","Girl"],
-["Emma","Emma","Whole; universal","English","Girl"],
+["Emma","Emma","Whole and universal","English","Girl"],
 ["Emily","Emily","Traditional name with Latin origins","English","Girl"],
 ["Isabella","Isabella","Devoted to God","English","Girl"],
 ["Lily","Lily","Lily flower","English","Girl"],
@@ -428,7 +553,7 @@ const names = [
 ["Zoe","Zoe","Life","English","Girl"],
 ["Ivy","Ivy","Ivy plant","English","Girl"],
 ["Ella","Ella","Traditional name with varied origins","English","Girl"],
-["Noah","Noah","Rest; comfort","English","Boy"],
+["Noah","Noah","Rest and comfort","English","Boy"],
 ["Ryan","Ryan","Traditional Irish name","English","Boy"],
 ["Amelia","Amelia","Industrious","English","Girl"],
 ["Ava","Ava","Traditional name with varied origins","English","Girl"],
@@ -437,69 +562,101 @@ const names = [
 ["James","James","Traditional biblical name","English","Boy"],
 ["Joseph","Joseph","God will add","English","Boy"],
 ["Mia","Mia","Traditional name with varied origins","English","Girl"],
-["Oliver","Oliver","Olive tree association","English","Boy"],
 ["Rose","Rose","Rose flower","English","Girl"],
 ["Samuel","Samuel","Heard by God","English","Boy"],
 ["Theodore","Theodore","Gift of God","English","Boy"],
 ["Evelyn","Evelyn","Traditional name with varied origins","English","Girl"],
 ["Lucy","Lucy","Light","English","Girl"],
 ["Jack","Jack","God is gracious","English","Boy"],
-["Oscar","Oscar","Traditional name with Irish origins","English","Boy"]
+["Oscar","Oscar","Traditional name with Irish origins","English","Boy"],
+
+/* EXTRA L NAMES FOR ALL CATEGORIES */
+
+["லோகேஷ்","Lokesh","Lord of the world","Hindu","Boy"],
+["லலிதா","Lalitha","Graceful and charming","Hindu","Girl"],
+["லாவண்யா","Lavanya","Beauty and grace","Hindu","Girl"],
+["லலித்","Lalit","Beautiful and graceful","Hindu","Boy"],
+["லீலா","Leela","Divine play","Hindu","Girl"],
+["லட்சுமண்","Lakshman","Traditional epic name","Hindu","Boy"],
+["லோகநாதன்","Loganathan","Lord of the world","Hindu","Boy"],
+["Lara","Lara","Traditional name with varied origins","English","Girl"],
+["Liana","Liana","A climbing plant","English","Girl"],
+["Luna","Luna","Moon","English","Girl"],
+["Layla","Layla","Night","English","Girl"],
+["Leah","Leah","Biblical name","Christian","Girl"],
+["Leora","Leora","Light","Stylish","Girl"],
+["Liora","Liora","My light","Stylish","Girl"],
+["Lydia","Lydia","Biblical name","Christian","Girl"],
+["Lucia","Lucia","Light","English","Girl"],
+["Lavinia","Lavinia","Classical Roman name","English","Girl"],
+["Logan","Logan","Scottish place-name origin","English","Boy"],
+["Liam","Liam","Resolute protector","English","Boy"],
+["Leon","Leon","Lion","English","Boy"],
+["Lucas","Lucas","Light","English","Boy"],
+["Levi","Levi","Joined or attached","Christian","Boy"],
+["Luke","Luke","Traditional biblical name","Christian","Boy"],
+["Lazarus","Lazarus","God has helped","Christian","Boy"],
+["Lillian","Lillian","Lily flower","English","Girl"],
+["Lauren","Lauren","Laurel","English","Girl"],
+["Laura","Laura","Laurel","English","Girl"],
+["Lydia","Lydia","Biblical name","English","Girl"],
+["Lena","Lena","Traditional name with varied origins","English","Girl"],
+["Lara","Lara","Traditional name with varied origins","Stylish","Girl"]
 
 ];
 
-// ===================================================
-// 2. TAMIL ALPHABET - ALL 247 COMBINATIONS
-// ===================================================
+// ==================================================
+// 2. TAMIL ALPHABET - 247 COMBINATIONS
+// ==================================================
 
-const vowels = [
+const vowels=[
 "அ","ஆ","இ","ஈ","உ","ஊ","எ","ஏ","ஐ","ஒ","ஓ","ஔ"
 ];
 
-const consonants = [
+const consonants=[
 "க","ங","ச","ஞ","ட","ண","த","ந","ப",
 "ம","ய","ர","ல","வ","ழ","ள","ற","ன"
 ];
 
-const vowelSigns = [
+const vowelSigns=[
 "","ா","ி","ீ","ு","ூ","ெ","ே","ை","ொ","ோ","ௌ"
 ];
 
-const meiLetters = consonants.map(c=>c+"்");
-
-const tamilLetters = [
-...vowels,
-...meiLetters,
-...consonants.flatMap(c=>vowelSigns.map(v=>c+v)),
-"ஃ"
+const tamilLetters=[
+ ...vowels,
+ ...consonants.map(c=>c+"்"),
+ ...consonants.flatMap(c=>vowelSigns.map(v=>c+v)),
+ "ஃ"
 ];
 
-const englishLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const englishLetters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
-// ===================================================
+// ==================================================
 // 3. APPLICATION STATE
-// ===================================================
+// ==================================================
 
-let wikipediaNames = [];
-let currentResults = [];
-let favourites = [];
+let currentResults=[];
+let favourites=[];
+let selectedName=null;
+let alphabetLanguage="English";
 
-try {
- favourites = JSON.parse(localStorage.getItem("babyBloomFavourites") || "[]");
- if(!Array.isArray(favourites)) favourites=[];
-} catch(e) {
+try{
+ favourites=JSON.parse(localStorage.getItem("babyBloomFavourites")||"[]");
+ if(!Array.isArray(favourites))favourites=[];
+}catch(e){
  favourites=[];
 }
 
-// ===================================================
+// ==================================================
 // 4. ALPHABET DISPLAY
-// ===================================================
-
-let alphabetLanguage="English";
+// ==================================================
 
 function changeAlphabet(language){
 
  alphabetLanguage=language;
+
+ document.getElementById("language").value=language;
+ document.getElementById("letter").value="";
 
  document.getElementById("englishTab").classList.toggle(
  "active",language==="English"
@@ -509,175 +666,205 @@ function changeAlphabet(language){
  "active",language==="Tamil"
  );
 
- document.getElementById("language").value=language;
- document.getElementById("letter").value="";
-
  createAlphabet();
- generateNames();
+
+ document.getElementById("results").innerHTML=
+ '<div class="empty">Select a starting letter to generate names.</div>';
+
+ document.getElementById("shown").textContent="0";
+ document.getElementById("online").textContent="0";
+
+ document.getElementById("message").textContent=
+ "Select a starting letter.";
+
 }
 
 function createAlphabet(){
 
  const letters=alphabetLanguage==="Tamil"
- ? tamilLetters
- : englishLetters;
+ ?tamilLetters
+ :englishLetters;
 
  document.getElementById("alphabet").innerHTML=
  letters.map((letter,index)=>`
  <button type="button"
- onclick="selectLetter(${index})"
- data-letter="${escapeHTML(letter)}">
+ data-index="${index}"
+ onclick="selectLetter(${index})">
  ${escapeHTML(letter)}
  </button>
  `).join("");
 
  document.getElementById("alphabetInfo").textContent=
  alphabetLanguage==="Tamil"
- ? "தமிழ் எழுத்துக்கள்: உயிர் + மெய் + உயிர்மெய் + ஆய்தம்"
- : "Choose any English starting letter from A to Z.";
+ ?"தமிழ் உயிர், மெய், உயிர்மெய் மற்றும் ஆய்த எழுத்துக்கள்"
+ :"Choose any English starting letter from A to Z.";
+
 }
 
 function selectLetter(index){
 
  const letters=alphabetLanguage==="Tamil"
- ? tamilLetters
- : englishLetters;
+ ?tamilLetters
+ :englishLetters;
 
  const letter=letters[index];
 
  document.getElementById("letter").value=letter;
 
- document.querySelectorAll(".alphabet button").forEach((button,i)=>{
+ document.querySelectorAll("#alphabet button").forEach((button,i)=>{
  button.classList.toggle("active",i===index);
  });
 
  generateNames();
+
 }
 
-// ===================================================
-// 5. WIKIPEDIA LIVE SEARCH
-// ===================================================
+// ==================================================
+// 5. STRICT STARTING LETTER MATCH
+// ==================================================
+
+function matchesLetter(name,letter){
+
+ if(!letter)return false;
+
+ return String(name).trim().toLocaleLowerCase()
+ .startsWith(letter.trim().toLocaleLowerCase());
+
+}
+
+// ==================================================
+// 6. WIKIPEDIA SUPPLEMENTARY SEARCH
+// ==================================================
 
 const wikiQueries={
- "All":"given names OR personal names",
+ "All":"given names",
  "Pure Tamil":"Tamil given names",
- "Christian":"Christian given names OR biblical names",
- "Hindu":"Hindu given names OR Indian names",
+ "Christian":"Christian biblical given names",
+ "Hindu":"Hindu Indian given names",
  "Stylish":"modern given names",
  "English":"English given names"
 };
 
-async function fetchWikipediaNames(){
+async function fetchWikipediaNames(letter,language,category){
 
- const category=document.getElementById("category").value;
- const language=document.getElementById("language").value;
- const letter=document.getElementById("letter").value.trim();
+ // Wikipedia cannot reliably verify gender.
+ // Therefore, only include its results when gender is All.
+
+ const gender=document.getElementById("gender").value;
+
+ if(gender!=="All")return [];
 
  const code=language==="Tamil"?"ta":"en";
 
- const wikiURL=`https://${code}.wikipedia.org/w/api.php`;
-
- let query=wikiQueries[category] || "given names";
-
- if(letter){
-   query += " " + letter;
- }
+ const query=
+ `${letter} ${wikiQueries[category]||"given names"}`;
 
  const params=new URLSearchParams({
-   action:"query",
-   list:"search",
-   srsearch:query,
-   srlimit:"50",
-   srnamespace:"0",
-   format:"json",
-   origin:"*"
+ action:"query",
+ list:"search",
+ srsearch:query,
+ srlimit:"50",
+ srnamespace:"0",
+ format:"json",
+ origin:"*"
  });
 
  try{
 
-   const response=await fetch(`${wikiURL}?${params}`);
+   const response=await fetch(
+     `https://${code}.wikipedia.org/w/api.php?${params}`
+   );
 
-   if(!response.ok) throw new Error("Wikipedia search failed");
+   if(!response.ok)throw new Error("Wikipedia unavailable");
 
    const data=await response.json();
 
-   const articles=data.query?.search || [];
+   return (data.query?.search||[])
 
-   return articles
     .filter(article=>{
 
       const title=article.title.trim();
 
-      if(title.length>45) return false;
+      // Exact starting-letter condition
+      if(!matchesLetter(title,letter))return false;
 
-      if(title.split(/\s+/).length>3) return false;
+      // Avoid long article titles
+      if(title.length>45)return false;
 
-      if(letter && !title.toLocaleLowerCase().startsWith(letter.toLocaleLowerCase())){
-        return false;
-      }
+      if(title.split(/\s+/).length>2)return false;
 
       return true;
 
     })
+
     .map(article=>({
 
       tamil:language==="Tamil"?article.title:"",
       english:language==="English"?article.title:"",
-      meaning:"Description not verified. Read the Wikipedia article for more information.",
-      category:category,
+      meaning:"Wikipedia article description. This is not a verified baby-name meaning.",
+      category:"Unverified Wikipedia suggestion",
       gender:"Unknown",
       source:"Wikipedia",
-      language:language,
       url:`https://${code}.wikipedia.org/wiki/${encodeURIComponent(article.title)}`
 
     }));
 
  }catch(error){
 
-   console.error("Wikipedia error:",error);
+   console.log("Wikipedia search unavailable:",error);
    return [];
 
  }
+
 }
 
-// ===================================================
-// 6. SMART NAME GENERATION
-// ===================================================
+// ==================================================
+// 7. MAIN NAME GENERATION MODEL
+// ==================================================
 
 async function generateNames(){
 
- const button=document.getElementById("generateButton");
-
- button.disabled=true;
- button.textContent="🔍 Finding Beautiful Names...";
-
- document.getElementById("results").innerHTML=
- '<div class="loading">🌸 Searching your name database and Wikipedia...</div>';
+ const letter=document.getElementById("letter").value.trim();
 
  const category=document.getElementById("category").value;
  const gender=document.getElementById("gender").value;
  const language=document.getElementById("language").value;
- const letter=document.getElementById("letter").value.trim().toLocaleLowerCase();
- const search=document.getElementById("search").value.trim().toLocaleLowerCase();
 
- // Built-in database filtering
+ if(!letter){
+
+   alert("Please select a starting letter first!");
+   return;
+
+ }
+
+ const button=document.getElementById("generateButton");
+
+ button.disabled=true;
+ button.textContent="🔍 Finding Names...";
+
+ document.getElementById("results").innerHTML=
+ '<div class="empty">🌸 Finding names beginning with '+escapeHTML(letter)+'...</div>';
+
+ // STEP 1: Filter built-in dataset
+
  const localResults=names.filter(n=>{
 
-   const displayName=language==="Tamil"?n[0]:n[1];
+   const tamilName=n[0];
+   const englishName=n[1];
 
-   const categoryMatch=category==="All"||n[3]===category;
+   // Select the correct spelling according to language
+   const selectedName=language==="Tamil"?tamilName:englishName;
 
-   const genderMatch=gender==="All"||n[4]===gender||n[4]==="Unisex";
+   // STRICT letter matching
+   const letterMatch=matchesLetter(selectedName,letter);
 
-   const letterMatch=!letter||
-     displayName.toLocaleLowerCase().startsWith(letter);
+   const categoryMatch=
+     category==="All"||n[3]===category;
 
-   const searchMatch=!search||
-     n[0].toLocaleLowerCase().includes(search)||
-     n[1].toLocaleLowerCase().includes(search)||
-     n[2].toLocaleLowerCase().includes(search);
+   const genderMatch=
+     gender==="All"||n[4]===gender||n[4]==="Unisex";
 
-   return categoryMatch&&genderMatch&&letterMatch&&searchMatch;
+   return letterMatch&&categoryMatch&&genderMatch;
 
  }).map(n=>({
 
@@ -687,65 +874,71 @@ async function generateNames(){
    category:n[3],
    gender:n[4],
    source:"Built-in Database",
-   language:"Both",
    url:""
 
  }));
 
- // Fetch Wikipedia results
- wikipediaNames=await fetchWikipediaNames();
+ // STEP 2: Search Wikipedia
 
- // Merge results
- const combined=[...localResults,...wikipediaNames];
+ const onlineResults=await fetchWikipediaNames(
+   letter,language,category
+ );
+
+ // STEP 3: Combine results and remove duplicates
+
+ const combined=[...localResults,...onlineResults];
 
  const seen=new Set();
 
  currentResults=combined.filter(n=>{
 
-   const displayName=language==="Tamil"
-     ?n.tamil
-     :n.english;
+   const displayName=language==="Tamil"?n.tamil:n.english;
 
-   if(!displayName) return false;
+   // Final strict letter verification
+   if(!matchesLetter(displayName,letter))return false;
 
    const key=displayName.toLocaleLowerCase();
 
-   if(seen.has(key)) return false;
+   if(seen.has(key))return false;
 
    seen.add(key);
-
-   // Do not pretend unknown Wikipedia gender is verified.
-   if(n.gender==="Unknown" && gender!=="All") return false;
-
-   // Search field
-   if(search){
-     const text=(n.tamil+" "+n.english+" "+n.meaning).toLocaleLowerCase();
-     if(!text.includes(search)) return false;
-   }
 
    return true;
 
  });
 
+ // STEP 4: Display results
+
  displayNames(currentResults,"results");
 
  document.getElementById("total").textContent=names.length;
+
  document.getElementById("shown").textContent=currentResults.length;
- document.getElementById("online").textContent=wikipediaNames.length;
+
+ document.getElementById("online").textContent=onlineResults.length;
+
  document.getElementById("saved").textContent=favourites.length;
 
  document.getElementById("message").textContent=
  currentResults.length+
- " suggestions found. Wikipedia suggestions have separate source labels.";
+ " names starting with "+letter+" found.";
+
+ if(!currentResults.length){
+
+   document.getElementById("message").textContent=
+   "No matching names found for "+letter+
+   ". Try another category or letter.";
+
+ }
 
  button.disabled=false;
  button.textContent="✨ GENERATE BABY NAMES";
 
 }
 
-// ===================================================
-// 7. DISPLAY NAME CARDS
-// ===================================================
+// ==================================================
+// 8. DISPLAY NAME CARDS
+// ==================================================
 
 function escapeHTML(value){
 
@@ -766,28 +959,29 @@ function displayNames(list,element){
  if(!list.length){
 
    box.innerHTML=
-   '<div class="empty">🌸 No matching names found. Try another letter or category!</div>';
+   '<div class="empty">🌸 No matching names found. Please try another letter or category.</div>';
 
    return;
+
  }
 
  box.innerHTML=list.map((n,index)=>{
 
-   const displayName=
-     document.getElementById("language").value==="Tamil"
-     ?n.tamil
-     :n.english;
+   const displayName=n.english||n.tamil;
 
    const saved=favourites.some(f=>
      f.displayName.toLowerCase()===displayName.toLowerCase()
    );
 
    return `
+
    <div class="namecard">
 
      <h2>${escapeHTML(n.english||n.tamil)}</h2>
 
-     <div class="tamil">${escapeHTML(n.tamil||"Tamil version unavailable")}</div>
+     <div class="tamil">
+       ${escapeHTML(n.tamil||"Tamil spelling unavailable")}
+     </div>
 
      <div class="meaning">
        <b>Meaning / Description:</b><br>
@@ -795,6 +989,7 @@ function displayNames(list,element){
      </div>
 
      <span class="tag">${escapeHTML(n.category)}</span>
+
      <span class="tag">${escapeHTML(n.gender)}</span>
 
      <span class="tag source">
@@ -803,12 +998,12 @@ function displayNames(list,element){
 
      <div class="cardactions">
 
-       <button class="favbtn" onclick="toggleFavourite(${index})">
-         ${saved?"❤️ Saved":"♡ Favourite"}
+       <button class="secondary" onclick="selectName(${index})">
+         💗 View Meaning
        </button>
 
-       <button class="secondary" onclick="copyName(${index})">
-         📋 Copy
+       <button class="favbtn" onclick="toggleFavourite(${index})">
+         ${saved?"❤️ Saved":"♡ Favourite"}
        </button>
 
        ${n.url?`
@@ -819,19 +1014,67 @@ function displayNames(list,element){
      </div>
 
    </div>
+
    `;
 
  }).join("");
 
 }
 
-// ===================================================
-// 8. FAVOURITES
-// ===================================================
+// ==================================================
+// 9. SELECT NAME AND SHOW MEANING AUTOMATICALLY
+// ==================================================
+
+function selectName(index){
+
+ selectedName=currentResults[index];
+
+ document.getElementById("selectedEnglish").textContent=
+ selectedName.english||selectedName.tamil;
+
+ document.getElementById("selectedTamil").textContent=
+ selectedName.tamil||"Tamil spelling unavailable";
+
+ document.getElementById("selectedMeaning").textContent=
+ selectedName.meaning;
+
+ document.getElementById("selectedDetails").textContent=
+ "Category: "+selectedName.category+
+ " | Gender: "+selectedName.gender+
+ " | Source: "+selectedName.source;
+
+ document.getElementById("selectedPanel").style.display="block";
+
+ document.getElementById("selectedFav").textContent=
+ isFavourite(selectedName)?"❤️ Saved to Favourites":"❤️ Add to Favourites";
+
+ document.getElementById("selectedPanel").scrollIntoView({
+ behavior:"smooth",
+ block:"center"
+ });
+
+}
+
+// ==================================================
+// 10. FAVOURITE FUNCTIONS
+// ==================================================
+
+function isFavourite(n){
+
+ const name=n.english||n.tamil;
+
+ return favourites.some(f=>
+ f.displayName.toLowerCase()===name.toLowerCase()
+ );
+
+}
 
 function saveFavourites(){
 
- localStorage.setItem("babyBloomFavourites",JSON.stringify(favourites));
+ localStorage.setItem(
+ "babyBloomFavourites",
+ JSON.stringify(favourites)
+ );
 
  document.getElementById("saved").textContent=favourites.length;
 
@@ -841,10 +1084,10 @@ function toggleFavourite(index){
 
  const n=currentResults[index];
 
- const displayName=n.english||n.tamil;
+ const name=n.english||n.tamil;
 
  const existing=favourites.findIndex(f=>
- f.displayName.toLowerCase()===displayName.toLowerCase()
+ f.displayName.toLowerCase()===name.toLowerCase()
  );
 
  if(existing>=0){
@@ -855,7 +1098,7 @@ function toggleFavourite(index){
 
    favourites.push({
      ...n,
-     displayName:displayName
+     displayName:name
    });
 
  }
@@ -865,56 +1108,62 @@ function toggleFavourite(index){
  displayNames(currentResults,"results");
  displayNames(favourites,"favourites");
 
+ if(selectedName){
+   document.getElementById("selectedFav").textContent=
+   isFavourite(selectedName)?"❤️ Saved to Favourites":"❤️ Add to Favourites";
+ }
+
 }
 
-function showFavourites(){
+function favouriteSelected(){
+
+ if(!selectedName)return;
+
+ const name=selectedName.english||selectedName.tamil;
+
+ const existing=favourites.findIndex(f=>
+ f.displayName.toLowerCase()===name.toLowerCase()
+ );
+
+ if(existing>=0){
+
+   favourites.splice(existing,1);
+
+ }else{
+
+   favourites.push({
+     ...selectedName,
+     displayName:name
+   });
+
+ }
+
+ saveFavourites();
 
  displayNames(favourites,"favourites");
+ displayNames(currentResults,"results");
+
+ document.getElementById("selectedFav").textContent=
+ isFavourite(selectedName)?"❤️ Saved to Favourites":"❤️ Add to Favourites";
 
 }
 
 function clearFavourites(){
 
- if(!confirm("Are you sure you want to clear all favourite names?")) return;
+ if(!confirm("Clear all favourite names?"))return;
 
  favourites=[];
+
  saveFavourites();
+
  displayNames(favourites,"favourites");
+ displayNames(currentResults,"results");
 
 }
 
-// ===================================================
-// 9. COPY NAME
-// ===================================================
-
-async function copyName(index){
-
- const n=currentResults[index];
-
- const text=
- `Baby Name: ${n.english||n.tamil}
- Tamil: ${n.tamil}
- Meaning: ${n.meaning}
- Category: ${n.category}
- Gender: ${n.gender}
- Source: ${n.source}`;
-
- try{
-
-   await navigator.clipboard.writeText(text);
-   alert("❤️ Name copied successfully!");
-
- }catch(error){
-
-   alert(text);
-
- }
-
-}
-
-// ===================================================
-// 10. WIKIPEDIA ARTICLE
-// ===================================================
+// ==================================================
+// 11. WIKIPEDIA ARTICLE
+// ==================================================
 
 function openArticle(index){
 
@@ -926,26 +1175,20 @@ function openArticle(index){
 
 }
 
-// ===================================================
-// 11. RANDOM NAME GENERATOR
-// ===================================================
+// ==================================================
+// 12. RANDOM NAME GENERATOR
+// ==================================================
 
 function randomNames(){
 
  const category=document.getElementById("category").value;
  const gender=document.getElementById("gender").value;
-
  const language=document.getElementById("language").value;
 
- let pool=names.filter(n=>{
-
-   const categoryMatch=category==="All"||n[3]===category;
-
-   const genderMatch=gender==="All"||n[4]===gender||n[4]==="Unisex";
-
-   return categoryMatch&&genderMatch;
-
- });
+ let pool=names.filter(n=>
+   (category==="All"||n[3]===category)&&
+   (gender==="All"||n[4]===gender||n[4]==="Unisex")
+ );
 
  pool.sort(()=>Math.random()-.5);
 
@@ -964,26 +1207,27 @@ function randomNames(){
  displayNames(currentResults,"results");
 
  document.getElementById("shown").textContent=currentResults.length;
+
  document.getElementById("message").textContent=
- "🎲 Here are your surprise baby names!";
+ "🎲 Random name suggestions. Select a letter to use strict letter filtering.";
 
 }
 
-// ===================================================
-// 12. EXPORT FAVOURITES AS CSV
-// ===================================================
+// ==================================================
+// 13. EXPORT FAVOURITES
+// ==================================================
 
 function downloadFavourites(){
 
  if(!favourites.length){
 
-   alert("Please add some favourite names first!");
+   alert("Please save some favourite names first!");
    return;
 
  }
 
  const rows=[
- ["Baby Name","Tamil Name","Meaning","Category","Gender","Source"],
+ ["English Name","Tamil Name","Meaning","Category","Gender","Source"],
  ...favourites.map(n=>[
    n.english||"",
    n.tamil||"",
@@ -998,111 +1242,36 @@ function downloadFavourites(){
  row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")
  ).join("\n");
 
- const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+ const blob=new Blob([csv],{
+ type:"text/csv;charset=utf-8;"
+ });
 
  const url=URL.createObjectURL(blob);
 
  const a=document.createElement("a");
+
  a.href=url;
  a.download="BabyBloom_Favourite_Names.csv";
+
  a.click();
 
  URL.revokeObjectURL(url);
 
 }
 
-// ===================================================
-// 13. EVENT LISTENERS
-// ===================================================
-
-document.getElementById("language").addEventListener("change",function(){
-
- alphabetLanguage=this.value;
- document.getElementById("letter").value="";
-
- document.getElementById("englishTab").classList.toggle(
- "active",alphabetLanguage==="English"
- );
-
- document.getElementById("tamilTab").classList.toggle(
- "active",alphabetLanguage==="Tamil"
- );
-
- createAlphabet();
- generateNames();
-
-});
-
-document.getElementById("category").addEventListener("change",generateNames);
-
-document.getElementById("gender").addEventListener("change",generateNames);
-
-// Search locally while typing, without sending a Wikipedia request each time.
-let searchTimer;
-
-document.getElementById("search").addEventListener("input",()=>{
-
- clearTimeout(searchTimer);
-
- searchTimer=setTimeout(()=>{
-
-   const search=document.getElementById("search").value.trim().toLowerCase();
-
-   if(!search){
-     generateNames();
-     return;
-   }
-
-   const language=document.getElementById("language").value;
-
-   currentResults=names.filter(n=>{
-
-     const text=(n[0]+" "+n[1]+" "+n[2]+" "+n[3]).toLowerCase();
-
-     const letter=document.getElementById("letter").value.trim().toLowerCase();
-
-     const name=language==="Tamil"?n[0]:n[1];
-
-     const category=document.getElementById("category").value;
-     const gender=document.getElementById("gender").value;
-
-     return text.includes(search)&&
-       (!letter||name.toLowerCase().startsWith(letter))&&
-       (category==="All"||n[3]===category)&&
-       (gender==="All"||n[4]===gender||n[4]==="Unisex");
-
-   }).map(n=>({
-     tamil:n[0],
-     english:n[1],
-     meaning:n[2],
-     category:n[3],
-     gender:n[4],
-     source:"Built-in Database",
-     url:""
-   }));
-
-   displayNames(currentResults,"results");
-
-   document.getElementById("shown").textContent=currentResults.length;
-
-   document.getElementById("message").textContent=
-   "Matching names from your built-in database.";
-
- },300);
-
-});
-
-// ===================================================
-// 14. INITIALIZE WEBSITE
-// ===================================================
+// ==================================================
+// 14. INITIALIZE
+// ==================================================
 
 createAlphabet();
 
 document.getElementById("total").textContent=names.length;
+
 document.getElementById("saved").textContent=favourites.length;
 
 displayNames(favourites,"favourites");
 
 </script>
+
 </body>
 </html>
