@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Blessings - Baby Name Finder</title>
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background:linear-gradient(135deg,#fff0f5,#edf5ff,#fff9ef);
+  min-height:100vh;
+  color:#39334a;
+  padding:20px;
+}
+
+.container {
+  max-width:850px;
+  margin:auto;
+  background:white;
+  border-radius:25px;
+  padding:30px;
+  box-shadow:0 10px 40px #9d8da522;
+}
+
+header { text-align:center; margin-bottom:28px; }
+
+.logo { font-size:42px; }
+
+h1 {
+  color:#875b91;
+  font-size:clamp(27px,5vw,38px);
+  margin:8px 0;
+}
+
+.subtitle { color:#887d91; font-size:14px; }
+
+.step { margin:25px 0; }
+
+.step h2 {
+  font-size:18px;
+  margin-bottom:14px;
+  color:#55455e;
+}
+
+.options {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.option {
+  border:2px solid #eee5f1;
+  background:#fffafd;
+  padding:20px 10px;
+  border-radius:17px;
+  cursor:pointer;
+  text-align:center;
+  transition:.2s;
+  color:#54485b;
+  font-size:16px;
+  font-weight:600;
+}
+
+.option:hover { transform:translateY(-3px); }
+
+.option.selected {
+  border-color:#b783c1;
+  background:#f8edfa;
+}
+
+.option .emoji { font-size:35px; display:block; margin-bottom:8px; }
+
+.girl.selected {
+  border-color:#ef91b7;
+  background:#fff0f6;
+}
+
+.boy.selected {
+  border-color:#75aeea;
+  background:#eff7ff;
+}
+
+.letters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.letter {
+  border:1px solid #e4d8e8;
+  background:#fff;
+  border-radius:9px;
+  min-width:37px;
+  padding:10px 8px;
+  cursor:pointer;
+  font-weight:600;
+  color:#66526d;
+}
+
+.letter.selected {
+  background:#9870a6;
+  color:white;
+  border-color:#9870a6;
+}
+
+.search {
+  width:100%;
+  padding:13px;
+  border:1px solid #dfd3e3;
+  border-radius:12px;
+  margin-bottom:15px;
+  font-size:15px;
+  outline:none;
+}
+
+.names {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.name-card {
+  border:1px solid #eee2f0;
+  background:#fffaff;
+  padding:17px;
+  border-radius:14px;
+  cursor:pointer;
+  transition:.2s;
+  text-align:left;
+  color:#504358;
+}
+
+.name-card:hover {
+  border-color:#b783c1;
+  transform:translateY(-2px);
+}
+
+.name-card strong { font-size:18px; }
+.name-card small { display:block; color:#999; margin-top:5px; }
+
+.meaning {
+  display:none;
+  text-align:center;
+  margin-top:25px;
+  padding:25px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fff0f7,#f0f6ff);
+  border:1px solid #f0e3f0;
+}
+
+.meaning .gender-icon { font-size:48px; }
+.meaning h2 { font-size:30px; color:#895d92; margin:10px; }
+.meaning p { color:#65596b; line-height:1.7; }
+
+.badge {
+  display:inline-block;
+  background:#eadcf0;
+  color:#795a87;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  margin:8px;
+}
+
+.reset {
+  background:#9870a6;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:12px 22px;
+  cursor:pointer;
+  margin-top:20px;
+  font-size:14px;
+}
+
+footer {
+  text-align:center;
+  color:#a69baa;
+  font-size:12px;
+  margin-top:28px;
+}
+
+.hidden { display:none; }
+
+@media(max-width:500px) {
+  .container { padding:20px 15px; }
+  .names { grid-template-columns:1fr; }
+  .option { padding:15px 5px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">👶🏻 💗 💙</div>
+  <h1>Little Blessings</h1>
+  <p class="subtitle">Find the perfect name for your little blessing ✨</p>
+</header>
+
+<div class="step">
+  <h2>1. Choose Your Name Category</h2>
+  <div class="options">
+    <button class="option" id="christian" onclick="chooseCategory('Christian')">
+      <span class="emoji">✝️</span>
+      Christian Names
+    </button>
+    <button class="option" id="tamil" onclick="chooseCategory('Tamil')">
+      <span class="emoji">🌺</span>
+      Pure Tamil Names
+    </button>
+  </div>
+</div>
+
+<div class="step hidden" id="genderStep">
+  <h2>2. Select Your Baby's Gender</h2>
+  <div class="options">
+    <button class="option girl" id="girl" onclick="chooseGender('Girl')">
+      <span class="emoji">👧🏻</span>
+      Baby Girl
+    </button>
+    <button class="option boy" id="boy" onclick="chooseGender('Boy')">
+      <span class="emoji">👦🏻</span>
+      Baby Boy
+    </button>
+  </div>
+</div>
+
+<div class="step hidden" id="letterStep">
+  <h2>3. Select Starting Letter</h2>
+  <div class="letters" id="letters"></div>
+</div>
+
+<div class="step hidden" id="nameStep">
+  <h2>4. Choose Your Favourite Name 💕</h2>
+  <input class="search" id="search" placeholder="Search a name..." oninput="showNames()">
+  <div class="names" id="names"></div>
+</div>
+
+<div class="meaning" id="meaning">
+  <div class="gender-icon" id="meaningIcon"></div>
+  <span class="badge" id="meaningCategory"></span>
+  <h2 id="meaningName"></h2>
+  <p id="meaningText"></p>
+  <button class="reset" onclick="resetSystem()">Choose Another Name</button>
+</div>
+
+<footer>
+  Made with ❤️ for Little Blessings<br>
+  Christian & Pure Tamil Baby Name Finder
+</footer>
+
+</div>
+
+<script>
+
+// Baby name collection
+// Format: name, meaning, gender, category, letter
+
+const babyNames = [
+
+/* CHRISTIAN GIRL NAMES */
+["Abigail","My father is joyful","Girl","Christian","A"],
+["Anna","Grace and favour","Girl","Christian","A"],
+["Angel","Messenger of God","Girl","Christian","A"],
+["Bethany","Biblical place near Jerusalem","Girl","Christian","B"],
+["Charis","Grace and kindness","Girl","Christian","C"],
+["Deborah","Bee; biblical prophetess","Girl","Christian","D"],
+["Esther","Star","Girl","Christian","E"],
+["Faith","Trust and belief","Girl","Christian","F"],
+["Grace","God's grace and favour","Girl","Christian","G"],
+["Hannah","Grace and favour","Girl","Christian","H"],
+["Joy","Happiness and delight","Girl","Christian","J"],
+["Lydia","Woman from Lydia; biblical name","Girl","Christian","L"],
+["Mary","Beloved; traditional biblical name","Girl","Christian","M"],
+["Naomi","Pleasantness","Girl","Christian","N"],
+["Ruth","Friend and companion","Girl","Christian","R"],
+["Sarah","Princess","Girl","Christian","S"],
+
+/* CHRISTIAN BOY NAMES */
+["Aaron","Exalted; high mountain","Boy","Christian","A"],
+["Abel","Breath; biblical name","Boy","Christian","A"],
+["Benjamin","Son of the right hand","Boy","Christian","B"],
+["Caleb","Faithful and wholehearted","Boy","Christian","C"],
+["Daniel","God is my judge","Boy","Christian","D"],
+["David","Beloved","Boy","Christian","D"],
+["Elijah","My God is Yahweh","Boy","Christian","E"],
+["Ethan","Strong and enduring","Boy","Christian","E"],
+["Gabriel","God is my strength","Boy","Christian","G"],
+["Isaac","Laughter","Boy","Christian","I"],
+["Jacob","Supplanter","Boy","Christian","J"],
+["Joseph","God will add","Boy","Christian","J"],
+["Joshua","The Lord is salvation","Boy","Christian","J"],
+["Matthew","Gift of God","Boy","Christian","M"],
+["Michael","Who is like God?","Boy","Christian","M"],
+["Nathan","He gave; gift","Boy","Christian","N"],
+["Noah","Rest and comfort","Boy","Christian","N"],
+["Samuel","Heard by God","Boy","Christian","S"],
+
+/* PURE TAMIL GIRL NAMES */
+["அன்பு","Love and affection","Girl","Tamil","அ"],
+["அமுதா","Nectar; sweetness","Girl","Tamil","அ"],
+["அரசி","Queen","Girl","Tamil","அ"],
+["அறிவழகி","Beautiful wisdom","Girl","Tamil","அ"],
+["இனியா","Sweet and pleasant","Girl","Tamil","இ"],
+["இளமதி","Youthful moon","Girl","Tamil","இ"],
+["கயல்","A beautiful fish; poetic name","Girl","Tamil","க"],
+["கனிமொழி","Sweet words","Girl","Tamil","க"],
+["காவியா","Poetic one","Girl","Tamil","க"],
+["நிலா","Moon","Girl","Tamil","ந"],
+["மலர்","Flower","Girl","Tamil","ம"],
+["முகிலி","Cloud-like one","Girl","Tamil","ம"],
+["யாழினி","One associated with the ancient Tamil musical instrument Yazh","Girl","Tamil","ய"],
+["வெண்பா","Classical Tamil poetic form","Girl","Tamil","வ"],
+["தேன்மொழி","Honey-sweet speech","Girl","Tamil","த"],
+
+/* PURE TAMIL BOY NAMES */
+["அன்பன்","Loving person","Boy","Tamil","அ"],
+["அறிவன்","Wise person","Boy","Tamil","அ"],
+["இனியன்","Sweet and kind person","Boy","Tamil","இ"],
+["இளங்கோ","Young prince","Boy","Tamil","இ"],
+["கதிர்","Ray of light","Boy","Tamil","க"],
+["கவின்","Beauty and grace","Boy","Tamil","க"],
+["செழியன்","Prosperous one","Boy","Tamil","ச"],
+["தமிழன்","Person of Tamil heritage","Boy","Tamil","த"],
+["தமிழ்மாறன்","Tamil-associated traditional name","Boy","Tamil","த"],
+["நிலவன்","One associated with the moon","Boy","Tamil","ந"],
+["முகிலன்","Cloud","Boy","Tamil","ம"],
+["முகில்வேந்தன்","King of clouds","Boy","Tamil","ம"],
+["வளவன்","Prosperous and flourishing person","Boy","Tamil","வ"],
+["வெற்றிவேல்","Victorious spear","Boy","Tamil","வ"],
+["எழிலன்","Handsome and graceful person","Boy","Tamil","எ"]
+
+];
+
+let category = "";
+let gender = "";
+let letter = "";
+
+const tamilLetters = ["அ","ஆ","இ","ஈ","உ","ஊ","எ","ஏ","ஐ","ஒ","ஓ","க","ச","ஞ","த","ந","ப","ம","ய","ர","ல","வ"];
+
+const englishLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+function chooseCategory(value) {
+  category = value;
+  gender = "";
+  letter = "";
+
+  document.getElementById("christian").classList.toggle("selected",value==="Christian");
+  document.getElementById("tamil").classList.toggle("selected",value==="Tamil");
+
+  document.getElementById("genderStep").classList.remove("hidden");
+  document.getElementById("letterStep").classList.add("hidden");
+  document.getElementById("nameStep").classList.add("hidden");
+  document.getElementById("meaning").style.display="none";
+
+  document.getElementById("girl").classList.remove("selected");
+  document.getElementById("boy").classList.remove("selected");
+}
+
+function chooseGender(value) {
+  gender = value;
+  letter = "";
+
+  document.getElementById("girl").classList.toggle("selected",value==="Girl");
+  document.getElementById("boy").classList.toggle("selected",value==="Boy");
+
+  document.getElementById("letterStep").classList.remove("hidden");
+  document.getElementById("nameStep").classList.add("hidden");
+  document.getElementById("meaning").style.display="none";
+
+  createLetters();
+}
+
+function createLetters() {
+  const list = document.getElementById("letters");
+  list.innerHTML = "";
+
+  const available = [...new Set(
+    babyNames
+      .filter(n=>n[2]===gender && n[3]===category)
+      .map(n=>n[4])
+  )];
+
+  available.forEach(l=>{
+    const button = document.createElement("button");
+    button.className="letter";
+    button.textContent=l;
+    button.onclick=()=>chooseLetter(l,button);
+    list.appendChild(button);
+  });
+}
+
+function chooseLetter(value,button) {
+  letter=value;
+
+  document.querySelectorAll(".letter").forEach(b=>{
+    b.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  document.getElementById("nameStep").classList.remove("hidden");
+  document.getElementById("meaning").style.display="none";
+  document.getElementById("search").value="";
+
+  showNames();
+}
+
+function showNames() {
+  const search = document.getElementById("search").value.toLowerCase();
+
+  const results = babyNames.filter(n=>
+    n[2]===gender &&
+    n[3]===category &&
+    n[4]===letter &&
+    n[0].toLowerCase().includes(search)
+  );
+
+  const container=document.getElementById("names");
+  container.innerHTML="";
+
+  if(results.length===0) {
+    container.textContent="No names found. Try another search or letter.";
+    return;
+  }
+
+  results.forEach(n=>{
+    const card=document.createElement("button");
+    card.className="name-card";
+
+    const strong=document.createElement("strong");
+    strong.textContent=(gender==="Girl"?"👧🏻 ":"👦🏻 ")+n[0];
+
+    const small=document.createElement("small");
+    small.textContent="Tap to view meaning ✨";
+
+    card.append(strong,small);
+    card.onclick=()=>showMeaning(n);
+
+    container.appendChild(card);
+  });
+}
+
+function showMeaning(name) {
+  const box=document.getElementById("meaning");
+
+  document.getElementById("meaningIcon").textContent=
+    name[2]==="Girl"?"👧🏻":"👦🏻";
+
+  document.getElementById("meaningName").textContent=name[0];
+
+  document.getElementById("meaningText").textContent=
+    "Meaning: "+name[1];
+
+  document.getElementById("meaningCategory").textContent=
+    name[3]==="Christian"?"✝ Christian Name":"🌺 Pure Tamil Name";
+
+  box.style.display="block";
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function resetSystem() {
+  category="";
+  gender="";
+  letter="";
+
+  document.getElementById("christian").classList.remove("selected");
+  document.getElementById("tamil").classList.remove("selected");
+  document.getElementById("girl").classList.remove("selected");
+  document.getElementById("boy").classList.remove("selected");
+
+  ["genderStep","letterStep","nameStep"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById("meaning").style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+</script>
+</body>
+</html>
